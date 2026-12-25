@@ -6,10 +6,11 @@ const BookingModal = ({ setModalOpen }) => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setIsSubmitting(true);
     setStatus("");
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const payload = {
       access_key: process.env.REACT_APP_WEB3FORMS_ACCESS_KEY,
       subject: "New Wedding Bliss booking request",
@@ -38,7 +39,7 @@ const BookingModal = ({ setModalOpen }) => {
       const result = await response.json();
 
       if (response.ok && result.success) {
-        event.currentTarget.reset();
+        form.reset();
         setStatus("Thank you! Your booking request has been sent.");
       } else {
         setStatus(result.message || "Something went wrong. Please try again.");
